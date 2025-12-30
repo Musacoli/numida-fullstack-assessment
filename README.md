@@ -45,36 +45,36 @@ Please refer to the server [README](server/README.md) file in the root directory
 ## Requirements
 
 1. **Data Refactor & Fetching with GraphQL**:
-   - Update the Graphql schema to expose loan_payments.
-   - Fetch a list of loans & their related loan_payments using a GraphQL query.
+   1. [x] Update the Graphql schema to expose loan_payments.
+2. [x] Fetch a list of loans & their related loan_payments using a GraphQL query.
 
 2. **Web App**:
-   - Display the loans and payments in a user-friendly format.
-   - Style loan payment status based on criteria.
+   1. [x] Display the loans and payments in a user-friendly format.
+2. [x] Style loan payment status based on criteria.
 
 ## Instructions:
 
 1. **Setup**: All the resources you require to do this assessment will be provided along with this README.
 
 2. **GraphQL Data Refactor & Fetching**:
-   - Update GraphQL Schema to expose loan_payments
+   1. [x] Update GraphQL Schema to expose loan_payments
      - (Note the GraphIQL tool can be useful for debugging by visiting localhost:2024/grqphql in your browser)
-   - Consume the updated graphql schema from the web app
+2. [x] Consume the updated graphql schema from the web app
 
 3. **Web App Fetch & Render**:
-   - Update the web app to consume the loan and loanPayment data from the server
-   - Display this data together using well-designed components & conditional styling
-   - Note that `npm run compile` will update the generated typescript types within the `__generated__` folder.
+   1. [x] Update the web app to consume the loan and loanPayment data from the server
+2. [x] Display this data together using well-designed components & conditional styling
+3. [x] Note that `npm run compile` will update the generated typescript types within the `__generated__` folder.
 
 4. **Problem Solving**:
 
-    - Problem Statement:
+   1. [x] Problem Statement:
         - A borrower repays a loan in monthly installments. Each installment falls into one of three categories:
             - `"On Time"` → If the payment is made within 5 days of the due date. (GREEN)
             - `"Late"` → If the payment is made between 6 and 30 days after the due date. (ORANGE)
             - `"Defaulted"` → If the payment is more than 30 days late. (RED)
             - `"Unpaid"` is included for cases where there is no payment date. (GREY)
-    - Task:
+2. [x] Task:
         - Write a function that categorizes loan payments and returns a new list/array where each payment including existing loan  information is combined & categorized as "On Time", "Late", "Defaulted" or "Unpaid".
         - You should not use any external libraries.
         - NOTE: When displaying these on the UI - use the colors next to each status as a visual indication.
@@ -93,21 +93,21 @@ Please refer to the server [README](server/README.md) file in the root directory
 
 5. **Debugging & Code Refactoring**:
 
-    - Based on this project, demonstrate your ability in refactoring this component `LoanCalculator.tsx`.
+   1. [ ] Based on this project, demonstrate your ability in refactoring this component `LoanCalculator.tsx`.
 
 6. **Bonus**:
 
-   - Build a REST Endpoint on the server that adds payments to the payments list. Use this endpoint in the web application's AddPayment component to make the call.
-   - Implement a loading spinner or some form of feedback while data is being fetched or the form is being submitted.
-   - Add error handling for both the GraphQL query and the REST API call.
-   - Any form of tests (unit/functional)
-   - Note down additional suggestions, given more time
-   - Recording of your project
+   1. [ ] Build a REST Endpoint on the server that adds payments to the payments list. Use this endpoint in the web application's AddPayment component to make the call.
+2. [x] Implement a loading spinner or some form of feedback while data is being fetched or the form is being submitted.
+3. [x] Add error handling for both the GraphQL query and the REST API call.
+4. [ ] Any form of tests (unit/functional)
+5. [ ] Note down additional suggestions, given more time
+6. [x] Recording of your project
 
 5. **Submission**:
-   - Ensure your code is well-documented and formatted.
-   - Push your code to your GitHub repository.
-   - Provide a link to your repository and a brief description of your approach.
+   1. [x] Ensure your code is well-documented and formatted.
+2. [x] Push your code to your GitHub repository.
+3. [x] Provide a link to your repository and a brief description of your approach.
 
 6. **Follow-Up Questions**:
    - Be prepared to explain your code, discuss your approach, and suggest improvements during a follow-up session.
