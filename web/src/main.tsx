@@ -5,7 +5,7 @@ import './index.css'
 import App from './App.tsx'
 
 const client = new ApolloClient({
-  uri: "http://localhost:2024/graphql",
+  uri: import.meta.env.VITE_GRAPHQL_URL || "http://localhost:2024/graphql",
   cache: new InMemoryCache(),
 });
 
