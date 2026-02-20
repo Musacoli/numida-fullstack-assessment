@@ -1,12 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useMemo } from 'react'
 
 // SECTION 4 Debugging & Code Refactoring
-export const LoanCalculator = ({ principal, rate, months }) => {
-    const [interest, setInterest] = useState(0)
+interface LoanCalculatorProps {
+  principal: number;
+  rate: number;
+  months: number;
+}
 
-    useEffect(() => {
-        setInterest((principal * rate * months) / 100)
-    }, [])
+export const LoanCalculator = ({ principal, rate, months }: LoanCalculatorProps) => {
+    const interest = useMemo(
+        () => (principal * rate * months) / 100,
+        [principal, rate, months]
+    );
 
     return (
         <div>
