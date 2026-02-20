@@ -1,3 +1,4 @@
+import os
 import datetime
 from flask import Flask
 from flask_graphql import GraphQLView
@@ -53,32 +54,37 @@ loan_payments = [
 
 ## Function that categorizes loan payments and returns a new list including existing loan information and the status
 def loan_payment_categorization():
-    categorized_loan_payments = []
-    for loan_payment in loan_payments:
-        status = 'Unpaid'
-        for loan in loans:
-            if loan['id'] == loan_payment['loan_id']:
-                # Only run the categorization if there is a payment date
-                if loan_payment['payment_date']:
-                    payment_period = loan_payment['payment_date'] - loan['due_date']
-                    if payment_period.days <= 5:
-                        status = 'On Time'
-                    elif 6 <= payment_period.days <= 30:
-                        status = 'Late'
-                    elif payment_period.days > 30:
-                        status = 'Defaulted'
+    # Build a dictionary for O(1) payment lookups by loan_id
+    payments_by_loan_id = {payment["loan_id"]: payment for payment in loan_payments}
 
-                categorized_loan_payments.append({
-                    'id': loan_payment['id'],
-                    'name': loan['name'],
-                    'interest_rate': loan['interest_rate'],
-                    'principal': loan['principal'],
-                    'due_date': loan['due_date'],
-                    'payment_date': loan_payment['payment_date'],
-                    'status': status
-                })
+    categorized_loan_payments = []
+    for loan in loans:
+        payment = payments_by_loan_id.get(loan["id"])
+        status = "Unpaid"
+        payment_date = None
+
+        if payment and payment["payment_date"]:
+            payment_date = payment["payment_date"]
+            payment_period = (payment_date - loan["due_date"]).days
+            if payment_period <= 5:
+                status = "On Time"
+            elif payment_period <= 30:
+                status = "Late"
+            else:
+                status = "Defaulted"
+
+        categorized_loan_payments.append({
+            "id": loan["id"],
+            "name": loan["name"],
+            "interest_rate": loan["interest_rate"],
+            "principal": loan["principal"],
+            "due_date": loan["due_date"],
+            "payment_date": payment_date,
+            "status": status,
+        })
 
     return categorized_loan_payments
+
 
 ### These are the payments made by customers to their loans
 class LoanPayments(graphene.ObjectType):
@@ -142,4 +148,6 @@ def home():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    debug = os.environ.get("FLASK_DEBUG", "true").lower() == "true"
+    app.run(host="0.0.0.0", port=port, debug=debug)

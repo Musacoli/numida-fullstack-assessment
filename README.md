@@ -93,15 +93,15 @@ Please refer to the server [README](server/README.md) file in the root directory
 
 5. **Debugging & Code Refactoring**:
 
-   1. [ ] Based on this project, demonstrate your ability in refactoring this component `LoanCalculator.tsx`.
+   1. [x] Based on this project, demonstrate your ability in refactoring this component `LoanCalculator.tsx`.
 
 6. **Bonus**:
 
    1. [ ] Build a REST Endpoint on the server that adds payments to the payments list. Use this endpoint in the web application's AddPayment component to make the call.
 2. [x] Implement a loading spinner or some form of feedback while data is being fetched or the form is being submitted.
 3. [x] Add error handling for both the GraphQL query and the REST API call.
-4. [ ] Any form of tests (unit/functional)
-5. [ ] Note down additional suggestions, given more time
+4. [x] Any form of tests (unit/functional)
+5. [x] Note down additional suggestions, given more time
 6. [x] Recording of your project
 
 5. **Submission**:
@@ -135,3 +135,38 @@ Please refer to the server [README](server/README.md) file in the root directory
 - Have fun!
 
 Good luck! We look forward to reviewing your application.
+
+---
+
+## Additional Suggestions — Given More Time
+
+The following improvements would bring this application closer to production-readiness:
+
+### Database & Persistence
+- **Replace in-memory data with a relational database** (e.g., PostgreSQL with SQLAlchemy ORM). The current hardcoded Python lists do not support persistence, concurrent access, or data integrity constraints. A proper database would enable schema migrations, indexing, and transactional guarantees — critical for a fintech application handling loan data.
+
+### API Design
+- **Implement the REST endpoint for adding payments.** This would complete the `AddNewPayment` component and demonstrate full CRUD capability. The endpoint should include input validation (e.g., verifying the loan ID exists, payment amount is positive) and return appropriate HTTP status codes.
+- **Nest the loan object within the payment type** in the GraphQL schema rather than flattening all fields. This leverages GraphQL's graph-like nature and avoids field duplication (e.g., `categorizedLoanPayment { loan { name, principal } }`).
+
+### Authentication & Authorization
+- **Add user authentication** (e.g., JWT-based or session-based auth) to protect endpoints. In a real loan management system, access control is essential — different users should only see their own loans and payments.
+
+### Frontend Improvements
+- **Enhance the UI with a component library** (e.g., Ant Design, Chakra UI, or Tailwind CSS) for a more polished, accessible, and responsive interface. The current raw HTML table with basic borders does not reflect production-quality design.
+- **Add pagination and sorting** to the loans table. With a growing dataset, rendering all loans at once becomes impractical.
+- **Implement optimistic UI updates** for mutations (e.g., adding a payment) so the interface feels responsive without waiting for server round-trips.
+- **Add form validation** with a library like Zod or Yup for client-side input validation before submission.
+
+### Testing
+- **Expand test coverage** to include integration tests (e.g., testing the full GraphQL query resolution), end-to-end tests (e.g., Cypress or Playwright), and edge case tests for boundary conditions in the categorization logic.
+- **Add CI/CD pipeline** (e.g., GitHub Actions) to run tests automatically on every push and pull request.
+
+### DevOps & Configuration
+- **Containerize the frontend** alongside the backend in the Docker Compose setup for a single-command development environment.
+- **Add health check endpoints** for monitoring in production deployments.
+- **Implement structured logging** (e.g., Python's `logging` module with JSON output) for observability.
+
+### Code Quality
+- **Add ESLint and Prettier configurations** with pre-commit hooks (e.g., Husky + lint-staged) to enforce consistent code style across the team.
+- **Set up GraphQL schema validation** in CI to catch breaking changes before deployment.
